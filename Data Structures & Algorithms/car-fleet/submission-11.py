@@ -1,0 +1,14 @@
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        pairs = [(p, s) for p, s in zip(position, speed)]
+        pairs.sort(reverse=True)
+        stack = []
+
+        for p, s in pairs:
+            arrival = (target - p) / s
+            if stack and stack[-1] >= arrival:
+                continue
+            else:
+                stack.append(arrival)
+        
+        return len(stack)
